@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>S1 ESPORTS</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
@@ -14,32 +15,77 @@ header p{color:#ccc}
 .container{max-width:600px;margin:auto;padding:15px}
 .card{background:#191919;border:1px solid #383838;border-radius:12px;padding:18px;margin:15px 0}
 h2{color:#ff2949;margin-top:0}
-input,select{width:100%;padding:13px;margin:7px 0;background:#292929;color:white;border:1px solid #555;border-radius:7px}
+input,select,textarea{width:100%;padding:13px;margin:7px 0;background:#292929;color:white;border:1px solid #555;border-radius:7px}
 button{width:100%;padding:13px;background:#e60026;color:white;border:0;border-radius:7px;font-weight:bold;margin-top:8px}
+.secondary{background:#333}
 .balance{font-size:28px;color:#22df87;font-weight:bold}
 .small{font-size:12px;color:#aaa}
 .tournament{border:1px solid #555;padding:12px;border-radius:9px;margin:10px 0}
+.hidden{display:none}
 footer{text-align:center;color:#888;padding:20px}
 </style>
 </head>
+
 <body>
 <header>
 <h1>S1 ESPORTS</h1>
 <p>FREE FIRE TOURNAMENT PLATFORM</p>
 </header>
+
 <div class="container">
 
-<div class="card">
-<h2>👤 Player Registration</h2>
-<input id="player" placeholder="Player Name">
-<input id="uid" placeholder="Free Fire UID">
-<input id="mobile" placeholder="Mobile Number">
-<button onclick="registerPlayer()">Register Now</button>
-<p id="regmsg" class="small"></p>
+<!-- LOGIN AND REGISTRATION -->
+<div class="card" id="authCard">
+<h2>🔐 Player Account</h2>
+<input id="email" type="email" placeholder="Gmail Address">
+<input id="password" type="password" placeholder="Password">
+<button onclick="register()">Create Account</button>
+<button class="secondary" onclick="login()">Login</button>
+<p id="authMsg" class="small"></p>
 </div>
 
+<div id="appArea" class="hidden">
+
+<div class="card">
+<h2>👤 My Account</h2>
+<p id="welcome"></p>
+<button class="secondary" onclick="logout()">Logout</button>
+</div>
+
+<!-- PLAYER PROFILE -->
+<div class="card">
+<h2>🎮 Player Profile</h2>
+<input id="playerName" placeholder="Player Name">
+<input id="ffUid" placeholder="Free Fire UID">
+<input id="mobile" placeholder="Mobile Number">
+
+<label>তোমার Position</label>
+<select id="position">
+<option value="">Position নির্বাচন করো</option>
+<option>Rusher</option>
+<option>Sniper</option>
+<option>Support</option>
+<option>IGL</option>
+<option>Fragger</option>
+</select>
+
+<label>কোন Mode খেলো?</label>
+<select id="gameMode">
+<option value="">Game Mode নির্বাচন করো</option>
+<option>Solo</option>
+<option>Duo</option>
+<option>Squad</option>
+</select>
+
+<textarea id="bio" placeholder="নিজের সম্পর্কে লেখো"></textarea>
+<button onclick="saveProfile()">Save Profile</button>
+<p id="profileMsg" class="small"></p>
+</div>
+
+<!-- TOURNAMENT -->
 <div class="card">
 <h2>🏆 Available Tournament</h2>
+
 <div class="tournament">
 <h3>🔥 Free Fire Solo Match</h3>
 <p>Mode: Solo</p>
@@ -47,6 +93,7 @@ footer{text-align:center;color:#888;padding:20px}
 <p>Prize: Coming Soon</p>
 <button onclick="joinTournament('Solo Match')">Join Solo Match</button>
 </div>
+
 <div class="tournament">
 <h3>🔥 Free Fire Squad Match</h3>
 <p>Mode: Squad</p>
@@ -54,9 +101,10 @@ footer{text-align:center;color:#888;padding:20px}
 <p>Prize: Coming Soon</p>
 <button onclick="joinTournament('Squad Match')">Join Squad Match</button>
 </div>
-<p id="joinmsg" class="small"></p>
+<p id="joinMsg" class="small"></p>
 </div>
 
+<!-- WALLET -->
 <div class="card">
 <h2>💰 My Wallet</h2>
 <p>Available Balance</p>
@@ -65,16 +113,17 @@ footer{text-align:center;color:#888;padding:20px}
 <p class="small">Demo Wallet — বাস্তব টাকা জমা বা উত্তোলন হয় না।</p>
 </div>
 
+<!-- WITHDRAW -->
 <div class="card">
 <h2>💸 Withdraw Request</h2>
 <select id="method">
-<option value="bKash">bKash</option>
-<option value="Nagad">Nagad</option>
+<option>bKash</option>
+<option>Nagad</option>
 </select>
 <input id="number" placeholder="bKash / Nagad নম্বর">
 <input id="amount" type="number" placeholder="টাকার পরিমাণ (সর্বনিম্ন ৫০)">
 <button onclick="withdraw()">Submit Withdraw Request</button>
-<p id="message" class="small"></p>
+<p id="withdrawMsg" class="small"></p>
 </div>
 
 <div class="card">
@@ -82,6 +131,14 @@ footer{text-align:center;color:#888;padding:20px}
 <div id="history">এখনো কোনো Demo Request নেই।</div>
 </div>
 
+<!-- COMMUNITY -->
+<div class="card">
+<h2>💬 S1 Community</h2>
+<p>Player Profile Search ও Private Chat পরের ধাপে যুক্ত হবে।</p>
+<p class="small">এখনো Chat চালু হয়নি।</p>
+</div>
+
+<!-- MATCH INFORMATION -->
 <div class="card">
 <h2>🎮 Match Information</h2>
 <p>Room ID: Coming Soon</p>
@@ -90,49 +147,161 @@ footer{text-align:center;color:#888;padding:20px}
 </div>
 
 </div>
+</div>
+
 <footer>© 2026 S1 ESPORTS | All Rights Reserved</footer>
 
-<script>
-let registered=false;
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
 
-function registerPlayer(){
- const name=document.getElementById('player').value.trim();
- const uid=document.getElementById('uid').value.trim();
- const mobile=document.getElementById('mobile').value.trim();
- const msg=document.getElementById('regmsg');
- if(!name||!uid||!mobile){
-  msg.innerText='সব তথ্য পূরণ করো।';
-  return;
- }
- registered=true;
- msg.innerText='Demo Registration সফল হয়েছে, '+name+'!';
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCj56AdEZ5XAdpIFIDiFcKMOwLGU9DEe7Y",
+  authDomain: "s1-esports-5f0d0.firebaseapp.com",
+  databaseURL: "https://s1-esports-5f0d0-default-rtdb.firebaseio.com",
+  projectId: "s1-esports-5f0d0",
+  storageBucket: "s1-esports-5f0d0.firebasestorage.app",
+  messagingSenderId: "665481137101",
+  appId: "1:665481137101:web:06c7b90d9e566d53f61284",
+  measurementId: "G-J6FKTMMM5Q"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.database();
+
+function showMessage(id,message){
+  document.getElementById(id).innerText=message;
+}
+
+function register(){
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+
+  if(!email || !password){
+    showMessage("authMsg","Gmail ও Password দাও।");
+    return;
+  }
+
+  auth.createUserWithEmailAndPassword(email,password)
+  .then(()=>{
+    showMessage("authMsg","Account তৈরি হয়েছে!");
+  })
+  .catch(error=>{
+    showMessage("authMsg",error.message);
+  });
+}
+
+function login(){
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+
+  if(!email || !password){
+    showMessage("authMsg","Gmail ও Password দাও।");
+    return;
+  }
+
+  auth.signInWithEmailAndPassword(email,password)
+  .then(()=>{
+    showMessage("authMsg","Login সফল হয়েছে!");
+  })
+  .catch(error=>{
+    showMessage("authMsg",error.message);
+  });
+}
+
+function logout(){
+  auth.signOut();
+}
+
+auth.onAuthStateChanged(user=>{
+  const authCard=document.getElementById("authCard");
+  const appArea=document.getElementById("appArea");
+
+  if(user){
+    authCard.classList.add("hidden");
+    appArea.classList.remove("hidden");
+    document.getElementById("welcome").innerText=
+      "Welcome: "+user.email;
+    loadProfile(user.uid);
+  }else{
+    authCard.classList.remove("hidden");
+    appArea.classList.add("hidden");
+  }
+});
+
+function saveProfile(){
+  const user=auth.currentUser;
+  if(!user)return;
+
+  const profile={
+    name:document.getElementById("playerName").value.trim(),
+    ffUid:document.getElementById("ffUid").value.trim(),
+    mobile:document.getElementById("mobile").value.trim(),
+    position:document.getElementById("position").value,
+    gameMode:document.getElementById("gameMode").value,
+    bio:document.getElementById("bio").value.trim()
+  };
+
+  db.ref("users/"+user.uid+"/profile").update(profile)
+  .then(()=>{
+    showMessage("profileMsg","Profile Save হয়েছে!");
+  })
+  .catch(error=>{
+    showMessage("profileMsg","সমস্যা হয়েছে: "+error.message);
+  });
+}
+
+function loadProfile(uid){
+  db.ref("users/"+uid+"/profile").once("value")
+  .then(snapshot=>{
+    const p=snapshot.val();
+    if(!p)return;
+
+    document.getElementById("playerName").value=p.name||"";
+    document.getElementById("ffUid").value=p.ffUid||"";
+    document.getElementById("mobile").value=p.mobile||"";
+    document.getElementById("position").value=p.position||"";
+    document.getElementById("gameMode").value=p.gameMode||"";
+    document.getElementById("bio").value=p.bio||"";
+  })
+  .catch(error=>{
+    showMessage("profileMsg","Profile load হয়নি: "+error.message);
+  });
 }
 
 function joinTournament(type){
- const msg=document.getElementById('joinmsg');
- if(!registered){
-  msg.innerText='আগে Player Registration সম্পন্ন করো।';
-  return;
- }
- msg.innerText='Demo: '+type+'-এ Join করার অনুরোধ তৈরি হয়েছে।';
+  if(!auth.currentUser){
+    showMessage("joinMsg","আগে Login করো।");
+    return;
+  }
+  showMessage("joinMsg",
+    "Demo: "+type+" Join অনুরোধ তৈরি হয়েছে।");
 }
 
 function withdraw(){
- const method=document.getElementById('method').value;
- const number=document.getElementById('number').value.trim();
- const amount=Number(document.getElementById('amount').value);
- const message=document.getElementById('message');
- if(!number||!amount){
-  message.innerText='সব তথ্য পূরণ করো।';
-  return;
- }
- if(amount<50){
-  message.innerText='সর্বনিম্ন Withdraw ৳৫০।';
-  return;
- }
- message.innerText='এটি শুধু Demo। বাস্তব Withdraw Request পাঠানো হয়নি।';
- document.getElementById('history').innerText=
- 'Demo: '+method+' | '+number+' | ৳'+amount;
+  const method=document.getElementById("method").value;
+  const number=document.getElementById("number").value.trim();
+  const amount=Number(document.getElementById("amount").value);
+
+  if(!number || !amount){
+    showMessage("withdrawMsg","সব তথ্য পূরণ করো।");
+    return;
+  }
+
+  if(amount<50){
+    showMessage("withdrawMsg","সর্বনিম্ন Withdraw ৳৫০।");
+    return;
+  }
+
+  showMessage("withdrawMsg",
+    "এটি Demo। বাস্তব Withdraw Request পাঠানো হয়নি।");
+
+  document.getElementById("history").innerText=
+    "Demo: "+method+" | "+number+" | ৳"+amount;
 }
 </script>
 </body>
