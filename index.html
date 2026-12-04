@@ -18,6 +18,7 @@ input,select{width:100%;padding:13px;margin:7px 0;background:#292929;color:white
 button{width:100%;padding:13px;background:#e60026;color:white;border:0;border-radius:7px;font-weight:bold;margin-top:8px}
 .balance{font-size:28px;color:#22df87;font-weight:bold}
 .small{font-size:12px;color:#aaa}
+.tournament{border:1px solid #555;padding:12px;border-radius:9px;margin:10px 0}
 footer{text-align:center;color:#888;padding:20px}
 </style>
 </head>
@@ -26,16 +27,34 @@ footer{text-align:center;color:#888;padding:20px}
 <h1>S1 ESPORTS</h1>
 <p>FREE FIRE TOURNAMENT PLATFORM</p>
 </header>
-
 <div class="container">
 
 <div class="card">
-<h2>🏆 Tournament</h2>
-<p>Join Free Fire Tournament and show your skills!</p>
-<input placeholder="Player Name">
-<input placeholder="Free Fire UID">
-<input placeholder="Mobile Number">
-<button onclick="alert('Demo: Registration received!')">Register Now</button>
+<h2>👤 Player Registration</h2>
+<input id="player" placeholder="Player Name">
+<input id="uid" placeholder="Free Fire UID">
+<input id="mobile" placeholder="Mobile Number">
+<button onclick="registerPlayer()">Register Now</button>
+<p id="regmsg" class="small"></p>
+</div>
+
+<div class="card">
+<h2>🏆 Available Tournament</h2>
+<div class="tournament">
+<h3>🔥 Free Fire Solo Match</h3>
+<p>Mode: Solo</p>
+<p>Entry Fee: Coming Soon</p>
+<p>Prize: Coming Soon</p>
+<button onclick="joinTournament('Solo Match')">Join Solo Match</button>
+</div>
+<div class="tournament">
+<h3>🔥 Free Fire Squad Match</h3>
+<p>Mode: Squad</p>
+<p>Entry Fee: Coming Soon</p>
+<p>Prize: Coming Soon</p>
+<button onclick="joinTournament('Squad Match')">Join Squad Match</button>
+</div>
+<p id="joinmsg" class="small"></p>
 </div>
 
 <div class="card">
@@ -43,7 +62,7 @@ footer{text-align:center;color:#888;padding:20px}
 <p>Available Balance</p>
 <div class="balance">৳0.00</div>
 <p class="small">Minimum Withdraw: ৳50</p>
-<p class="small">Demo Wallet — এখানে বাস্তব টাকা জমা বা উত্তোলন হয় না।</p>
+<p class="small">Demo Wallet — বাস্তব টাকা জমা বা উত্তোলন হয় না।</p>
 </div>
 
 <div class="card">
@@ -52,7 +71,7 @@ footer{text-align:center;color:#888;padding:20px}
 <option value="bKash">bKash</option>
 <option value="Nagad">Nagad</option>
 </select>
-<input id="number" placeholder="আপনার bKash / Nagad নম্বর">
+<input id="number" placeholder="bKash / Nagad নম্বর">
 <input id="amount" type="number" placeholder="টাকার পরিমাণ (সর্বনিম্ন ৫০)">
 <button onclick="withdraw()">Submit Withdraw Request</button>
 <p id="message" class="small"></p>
@@ -71,16 +90,39 @@ footer{text-align:center;color:#888;padding:20px}
 </div>
 
 </div>
-
 <footer>© 2026 S1 ESPORTS | All Rights Reserved</footer>
 
 <script>
+let registered=false;
+
+function registerPlayer(){
+ const name=document.getElementById('player').value.trim();
+ const uid=document.getElementById('uid').value.trim();
+ const mobile=document.getElementById('mobile').value.trim();
+ const msg=document.getElementById('regmsg');
+ if(!name||!uid||!mobile){
+  msg.innerText='সব তথ্য পূরণ করো।';
+  return;
+ }
+ registered=true;
+ msg.innerText='Demo Registration সফল হয়েছে, '+name+'!';
+}
+
+function joinTournament(type){
+ const msg=document.getElementById('joinmsg');
+ if(!registered){
+  msg.innerText='আগে Player Registration সম্পন্ন করো।';
+  return;
+ }
+ msg.innerText='Demo: '+type+'-এ Join করার অনুরোধ তৈরি হয়েছে।';
+}
+
 function withdraw(){
  const method=document.getElementById('method').value;
  const number=document.getElementById('number').value.trim();
  const amount=Number(document.getElementById('amount').value);
  const message=document.getElementById('message');
- if(!number || !amount){
+ if(!number||!amount){
   message.innerText='সব তথ্য পূরণ করো।';
   return;
  }
@@ -88,7 +130,7 @@ function withdraw(){
   message.innerText='সর্বনিম্ন Withdraw ৳৫০।';
   return;
  }
- message.innerText='এটি শুধু Demo। কোনো বাস্তব Withdraw Request পাঠানো হয়নি।';
+ message.innerText='এটি শুধু Demo। বাস্তব Withdraw Request পাঠানো হয়নি।';
  document.getElementById('history').innerText=
  'Demo: '+method+' | '+number+' | ৳'+amount;
 }
